@@ -1,0 +1,221 @@
+@import "/src/sass/variables.scss";
+
+@import url('https://fonts.googleapis.com/css2?family=Paytone+One&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+
+$font-title: "Paytone One", sans-serif;
+$font-main: "Source Sans 3", sans-serif;
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: $bg-main;
+  color: $text-main;
+  font-family: $font-main;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1440px; 
+  margin: 0 auto;
+  padding: 0 120px;
+  position: relative;
+}
+
+.btn-pink {
+  display: inline-flex;
+  width: 215px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 38px 13px 38px;
+  background-color: $pink;
+  color: $text-main;
+  font-family: $font-title;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  position: relative;
+  z-index: 100;
+  &:hover {
+    background-color: #f000ca;
+    transform: translateY(-2px) scale(1.05);
+  }
+  &:active {
+	transform: translateY(2px) scale(0.95);
+  }
+}
+
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    padding-bottom: 51px;
+  }
+  
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+  }
+
+  &__logo {
+    display: block;
+    img {
+      height: 60px;
+    }
+  }
+
+  &__menu {
+    display: flex;
+    gap: 38px;
+    list-style: none;
+  }
+
+  &__link {
+    color: $text-main;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 400;
+    transition: color 0.3s ease;
+
+    &:hover,
+    &--active {
+      color: $pink;
+    }
+  }
+}
+
+.hero {
+  position: relative;
+  padding-top: 130px;
+  padding-bottom: 0;
+
+  &__bg-sphere {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 830px;
+	height: 688px !important;
+    height: auto;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    position: relative;
+    z-index: 10;
+  }
+
+  &__content {
+    max-width: 658px;
+    position: relative;
+    z-index: 20;
+  }
+
+  &__title {
+    font-family: $font-title;
+    font-size: 84px;
+    line-height: 100px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: $text-main;
+    margin-bottom: 22px;
+  }
+
+  &__text {
+    font-family: $font-main;
+    font-size: 20px;
+    line-height: 32px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: $text-desc;
+    margin-bottom: 122px;
+  }
+
+  &__image-placeholder {
+    width: 792px;
+    height: 450px;
+    background-color: transparent;
+  }
+
+  &__video-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    height: 48px;
+    text-decoration: none;
+    position: relative;
+    z-index: 30;
+	transition: transform 0.3s ease;
+    &:hover {
+		transform: translateY(-2px) scale(1.05);
+      .hero__video-text {
+        color: $pink;
+      }
+      .hero__video-icon {
+        background-color: transparent;
+		border: 2px solid $pink;
+      }
+    }
+	&:active {
+		transform: translateY(-4px) scale(0.95);
+	}
+  }
+
+  &__video-text {
+    color: $text-main;
+    font-family: $font-title;
+    font-size: 32px;
+    line-height: 44px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+  }
+
+  &__video-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background-color: $text-main;
+    transition: background-color 0.3s ease;
+    img {
+      width: 14px;
+      height: 14px;
+      object-fit: contain;
+      filter: invert(0);
+    }
+  }
+
+  &__rectangle-bg {
+    position: absolute;
+    bottom: -32px;
+    left: 0;
+    width: 100%;
+    height: 120px;
+	width: 752px;
+    background-color: $bg-sec;
+    z-index: 1;
+  }
+}
