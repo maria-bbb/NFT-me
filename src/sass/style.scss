@@ -1,4 +1,4 @@
-@import "/src/sass/variables.scss";
+@use "variables" as *;
 
 @import url('https://fonts.googleapis.com/css2?family=Paytone+One&family=Source+Sans+3:wght@400;500;600;700&display=swap');
 
@@ -324,18 +324,18 @@ body {
 
   &__title {
     font-family: $font-title;
-    font-size: 52px; 
+    font-size: 52px;
     font-weight: 400;
     line-height: 64px;
     letter-spacing: 1px;
     text-align: center;
     color: $text-main;
-    margin-bottom: 51px; 
+    margin-bottom: 51px;
   }
 
   &__grid {
     display: flex;
-    gap: 20px; 
+    gap: 20px;
     width: 100%;
   }
 }
@@ -343,7 +343,7 @@ body {
 .card {
   flex: 0 0 392px;
   height: 275px;
-  padding: 47px 17px 58px 17px; 
+  padding: 47px 17px 58px 17px;
   background-color: $bg-sec;
   text-align: left;
   border: 1px solid #E5E5E580;
@@ -357,34 +357,34 @@ body {
     border-color: #f3f3f3c3;
     box-shadow: 0 10px 20px rgba(224, 224, 224, 0.3);
   }
-  
+
   &::before {
     content: '';
     position: absolute;
-    top: 25px; 
+    top: 25px;
     left: 280px;
-    width: 130px; 
+    width: 130px;
     height: 1px;
     background-color: #858586;
     transform: rotate(45deg);
   }
 
   &__circle {
-    width: 50px; 
+    width: 50px;
     height: 50px;
-    background-color: #C4C4C4; 
+    background-color: #C4C4C4;
     border-radius: 50%;
-    margin-bottom: 25px; 
+    margin-bottom: 25px;
   }
 
   &__title {
     font-family: $font-title;
-    font-size: 23px; 
+    font-size: 23px;
     font-weight: 400;
     letter-spacing: 1px;
     line-height: 32px;
     color: $text-main;
-    margin-bottom: 11px; 
+    margin-bottom: 11px;
   }
 
   &__text {
@@ -395,5 +395,607 @@ body {
     letter-spacing: 1px;
     color: $text-desc;
     max-width: 305px;
+  }
+}
+
+.trending {
+  padding-bottom: 142px;
+  padding-top: 0;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    gap: 96px;
+    position: relative;
+  }
+
+  &__info {
+    max-width: 548px;
+    position: relative;
+    z-index: 10;
+  }
+
+  &__title {
+    font-family: $font-title;
+    font-weight: 400;
+    font-size: 52px;
+    line-height: 64px;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+  }
+
+  &__text {
+    font-family: $text-desc;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 32px;
+    letter-spacing: 1px;
+    color: $text-desc;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 86.39px;
+    position: relative;
+    row-gap: 99px;
+  }
+
+  &__link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-top: 125px;
+    gap: 7.92px;
+    color: $pink;
+    text-decoration: none;
+    font-family: $font-title;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 20px;
+    letter-spacing: 1px;
+    text-align: left;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: #f000ca;
+
+      &::before {
+        border-color: #f000ca;
+      }
+    }
+
+    &::before {
+      content: '';
+      display: block;
+      width: 15px;
+      height: 16.16px;
+      border-top: 4px solid $pink;
+      border-right: 4px solid $pink;
+      margin-right: 165px;
+      transition: border-color 0.3s ease;
+    }
+  }
+}
+
+.nft-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  &:nth-child(even) {
+    margin-top: -190px;
+  }
+
+  &__meta-desc {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  &__author {
+    font-family: $font-title;
+    font-weight: 400;
+    font-size: 31px;
+    line-height: 44px;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+  }
+
+  &__price {
+    font-family: $font-main;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: 1px;
+    color: $pink;
+  }
+
+  &__collection {
+    font-family: $font-main;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: 1px;
+    color: $text-desc;
+  }
+}
+
+.artists {
+  background-color: $bg-main;
+
+  &__top {
+    position: relative;
+    padding-top: 58px;
+    background-color: $bg-main;
+  }
+
+  &__bg-decor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 754px;
+    height: 180px;
+    background-color: $bg-sec;
+    z-index: 1;
+  }
+
+  &__container-top {
+    position: relative;
+    z-index: 2;
+    padding-left: 213px;
+    padding-right: 213px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 301px;
+  }
+
+  &__info-box {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+
+  &__link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7.92px;
+    color: $pink;
+    text-decoration: none;
+    font-family: $font-title;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 20px;
+    letter-spacing: 1px;
+    text-align: left;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: #f000ca;
+
+      &::before {
+        border-color: #f000ca;
+      }
+    }
+
+    &::before {
+      content: '';
+      display: block;
+      width: 15px;
+      height: 16.16px;
+      border-top: 4px solid $pink;
+      border-right: 4px solid $pink;
+      transition: border-color 0.3s ease;
+    }
+  }
+
+  &__text {
+    font-family: $text-desc;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 32px;
+    letter-spacing: 1px;
+    color: $text-desc;
+  }
+
+  &__title {
+    font-family: $font-title;
+    font-weight: 400;
+    font-size: 52px;
+    line-height: 64px;
+    letter-spacing: 1px;
+    color: $text-main;
+    white-space: nowrap;
+    margin-bottom: 58px;
+  }
+
+  &__bottom {
+    background-color: $bg-sec;
+    padding-top: 160px;
+    padding-bottom: 160px;
+  }
+
+  &__container-bottom {
+    padding-left: 120px;
+    padding-right: 120px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 16px;
+  }
+}
+
+.artists__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.artists__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.artist-card {
+  flex: 1 1 389px;
+  max-width: 389px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  &__bg {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  &__avatar-box {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translate(-50%, 40%);
+    width: 100px;
+    height: 100px;
+    z-index: 2;
+  }
+
+  &__avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__name {
+    margin-top: 59px;
+    margin-bottom: 31px;
+    color: $text-main;
+    font-family: $font-title;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 44px;
+    letter-spacing: 1px;
+
+  }
+
+  &__btn {
+    display: inline-block;
+    background-color: $pink;
+    color: $text-main;
+    border: none;
+    padding: 7px 38px 13px;
+    font-family: $font-title;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 20px;
+    letter-spacing: 1px;
+    text-align: center;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: translateY(-2px) scale(1.05);
+      background-color: #f000ca;
+
+      .hero__video-text {
+        color: $pink;
+      }
+
+      .hero__video-icon {
+        background-color: transparent;
+        border: 2px solid $pink;
+      }
+    }
+
+    &:active {
+      transform: translateY(-4px) scale(0.95);
+    }
+  }
+}
+
+.artist-cardimage-box {
+  position: relative;
+  width: 100%;
+}
+
+.backed {
+  padding: 175px 154px;
+
+  &__header {
+    text-align: center;
+    margin-bottom: 67px;
+    max-width: 591px;
+    margin-inline: auto;
+  }
+
+  &__title {
+    font-family: $font-title;
+    font-weight: 400;
+    font-size: 52px;
+    line-height: 64px;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+  }
+
+  &__text {
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 32px;
+    letter-spacing: 1px;
+    color: $text-desc;
+  }
+
+  &__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 341px 341px;
+    column-gap: 230px;
+    row-gap: 35px;
+    max-width: 912px;
+  }
+}
+
+.backed-card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 341px;
+  height: 118px;
+  background: $glass-bg;
+  border: 1px solid $glass-border;
+  border-radius: 2px;
+
+  &__logo {
+    max-width: 36%;
+    height: auto;
+  }
+
+  &:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  &:nth-child(4) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  &:nth-child(3) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  &:nth-child(5) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  &:nth-child(2) {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 341px;
+    z-index: 2;
+  }
+}
+
+.drop {
+  padding: 95px 0;
+
+  &__card {
+    position: relative;
+    background-color: $bg-sec;
+    padding: 180px 70px 95px;
+    text-align: center;
+    border-bottom: 5px solid $pink;
+  }
+
+  &__hand {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    transform: translate(-50%, 153px);
+    width: 100%;
+    max-width: 555px;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  &__hand-img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  &__title {
+    font-family: $font-title;
+    font-weight: 400;
+    font-size: 52px;
+    line-height: 64px;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+  }
+
+  &__text {
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 32px;
+    letter-spacing: 1px;
+    color: $text-desc;
+    max-width: 591px;
+    margin-inline: auto;
+    margin-bottom: 36.81px;
+  }
+}
+
+.subscribe-form {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+  background: $glass-bg;
+  border: 1px solid $glass-border;
+  border-radius: 1px;
+  height: 49px;
+  overflow: hidden;
+
+  &__input {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: $pink;
+    font-size: 14px;
+    padding: 14px 16px;
+    padding-right: 160px;
+
+    &::placeholder {
+      color: $text-desc;
+    }
+  }
+
+  &__btn {
+    width: 144px;
+    height: 51px;
+    background-color: $pink;
+    color: $text-main;
+    border: 1px solid $pink;
+    margin-right: -1px;
+    margin-top: -1px;
+    margin-bottom: -1px;
+    padding: 0;
+    font-family: $font-title;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: #f000ca;
+    }
+  }
+}
+
+.footer {
+  padding-bottom: 40px;
+
+  &__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28.59px;
+  }
+
+  &__brand-nav {
+    display: flex;
+    align-items: center;
+    gap: 41px;
+  }
+
+  &__ligo-link {
+    display: flex;
+    align-items: center;
+  }
+
+  &__logo {
+    display: block;
+    height: auto;
+  }
+
+  &__menu {
+    display: flex;
+    gap: 36px;
+  }
+
+  &__menu-link {
+    font-family: $font-main;
+    color: $text-main;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 20px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $pink;
+    }
+  }
+
+  &__socials {
+    display: flex;
+    gap: 15px;
+  }
+
+  &__social-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 46px;
+    height: 46px;
+    background: $glass-bg;
+    border: 1px solid $glass-border;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+      transform: scale(1.05);
+      border-color: #f3f3f3c3;
+      box-shadow: 0 10px 20px rgba(224, 224, 224, 0.3);
+    }
+  }
+
+  &__social-icon {
+    width: auto;
+    height: 20px;
+  }
+
+  &__line {
+    border: none;
+    border-top: 1px solid $glass-border;
+    width: 100%;
+  }
+
+  &__bottom {
+    display: flex;
+    justify-content: center;
+    margin-top: 40.59px;
+  }
+
+  &__copyright {
+    font-family: $font-main;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 20px;
+    letter-spacing: 1px;
   }
 }
